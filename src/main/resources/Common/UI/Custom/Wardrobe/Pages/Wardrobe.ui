@@ -142,7 +142,56 @@ Group {
             }
           }
 
+          Group #CharacterCreation {
+            Visible: false;
+            LayoutMode: Top;
+            Anchor: (Height: 112, Top: 12);
+            Label { Text: "CHARACTER NAME"; Style: @HeadlineLabelStyle; Anchor: (Height: 24); }
+            TextField #CharacterName {
+              Anchor: (Height: 36);
+              PlaceholderText: "Enter a character name";
+              Style: (FontSize: 18);
+              Background: #101923;
+              Padding: (Horizontal: 12);
+            }
+            Label #CreationStatus {
+              Text: "2–24 characters, starting with a letter.";
+              Anchor: (Height: 40);
+              Style: (FontSize: 14, TextColor: #d9bd76, Wrap: true);
+            }
+          }
+
+          Group #OptionsContainer {
+            LayoutMode: Top;
+            Anchor: (Top: 12, Bottom: 12);
+            Visible: false;
+
+            Group {
+              LayoutMode: Left;
+              Anchor: (Height: 25);
+
+              Label #OptionsLabel {
+                Text: %server.wardrobe.ui.options.label;
+                Style: @HeadlineLabelStyle;
+                Anchor: (Top: -3); // Since there seems to be some spacing at the top of the text we need to shift this a bit upwards
+              }
+            }
+
+            $Common.@ContentSeparator {}
+
+            DropdownBox #OptionsDropdown {
+              Anchor: (Width: 250, Top: 10, Height: 32, Left: 0);
+              Style: (
+                ...$Common.@DefaultDropdownBoxStyle,
+                PanelAlign: Bottom,
+                EntriesInViewport: 6
+              );
+            }
+          }
+
           Group #Cosmetics {
+            FlexWeight: 1;
+            Anchor: (Top: 5);
             LayoutMode: TopScrolling;
             ScrollbarStyle: $Common.@DefaultScrollbarStyle;
           }
@@ -169,29 +218,7 @@ Group {
             }
           }
 
-          Group #OptionsContainer {
-            LayoutMode: Top;
-            Anchor: (Top: 24);
-            Visible: false;
 
-            Group {
-              LayoutMode: Left;
-              Anchor: (Height: 25);
-
-              Label #OptionsLabel {
-                Text: %client.myAvatar.baseProperties.options;
-                Style: @HeadlineLabelStyle;
-                Anchor: (Top: -3); // Since there seems to be some spacing at the top of the text we need to shift this a bit upwards
-              }
-            }
-
-            $Common.@ContentSeparator {}
-
-            DropdownBox #OptionsDropdown {
-              Anchor: (Width: 250, Top: 10, Height: 32, Left: 0);
-              Style: $Common.@DefaultDropdownBoxStyle;
-            }
-          }
         }
       }
     }
@@ -199,6 +226,31 @@ Group {
 
   Group {
     Anchor: (Left: 20, Bottom: 8);
+
+    Group #PreviewRotation {
+      Visible: false;
+      Anchor: (Bottom: 60, Height: 36);
+      LayoutMode: Center;
+
+      $Common.@SecondaryButton #RotatePreviewLeft {
+        @Width = 48;
+        @Anchor = Anchor(Right: 8);
+
+        Group {
+          Background: "../Icons/RotateLeftIcon.png";
+          Anchor: (Width: 35, Height: 35);
+        }
+      }
+      $Common.@SecondaryButton #RotatePreviewRight {
+        @Width = 48;
+        @Anchor = Anchor();
+
+        Group {
+          Background: "../Icons/RotateRightIcon.png";
+          Anchor: (Width: 35, Height: 35);
+        }
+      }
+    }
 
     Group {
       Anchor: (Bottom: 0, Height: 36);

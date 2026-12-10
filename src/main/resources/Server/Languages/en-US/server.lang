@@ -18,3 +18,7 @@ commands.wardrobe.wear.args.variant.description = The cosmetic variant to use
 wardrobe.ui.hide.tooltip = Hide Default Cosmetic
 wardrobe.ui.camera.tooltip = Toggle Mirror View
 wardrobe.ui.variants.label = Variants
+wardrobe.ui.options.label = Options
+
+wardrobe.ui.rotate.left = Rotate Left
+wardrobe.ui.rotate.right = Rotate Right
